@@ -23,7 +23,7 @@ class RegisterController extends Controller
         
         return $this->success(
             new UserResource($user), 
-            'User registered successfully', 
+            'Usuario creado exitosamente', 
             201
         );
     }

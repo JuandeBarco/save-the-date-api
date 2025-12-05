@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Core\Interfaces\Repositories\ILoginRepository;
 use App\Core\Interfaces\Repositories\IRegisterRepository;
+use App\Core\Interfaces\Services\ILoginService;
 use App\Core\Interfaces\Services\IRegisterService;
+use App\Core\Repositories\LoginRepository;
 use App\Core\Repositories\RegisterRepository;
+use App\Core\Services\LoginService;
 use App\Core\Services\RegisterService;
 use Illuminate\Support\ServiceProvider;
 
@@ -18,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
     public $bindings = [
         IRegisterService::class => RegisterService::class,
         IRegisterRepository::class => RegisterRepository::class,
+        ILoginService::class => LoginService::class,
+        ILoginRepository::class => LoginRepository::class,
     ];
 
     /**
