@@ -2,10 +2,24 @@
 
 namespace App\Providers;
 
+use App\Core\Interfaces\Repositories\IRegisterRepository;
+use App\Core\Interfaces\Services\IRegisterService;
+use App\Core\Repositories\RegisterRepository;
+use App\Core\Services\RegisterService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    /**
+     * All of the container bindings that should be registered.
+     *
+     * @var array
+     */
+    public $bindings = [
+        IRegisterService::class => RegisterService::class,
+        IRegisterRepository::class => RegisterRepository::class,
+    ];
+
     /**
      * Register any application services.
      */
