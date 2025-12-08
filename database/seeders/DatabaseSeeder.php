@@ -15,11 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        /* Neccesary seeders */
+        $this->call([
+            RoleSeeder::class,
+            PermissionSeeder::class,
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        /* Optional seeders */
+        $this->call([
+            UserSeeder::class,
         ]);
     }
 }
