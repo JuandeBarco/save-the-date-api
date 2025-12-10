@@ -16,7 +16,7 @@ class RegisterService implements IRegisterService
         $this->registerRepository = $registerRepository;
     }
 
-    public function register(array $data): User
+    public function register(array $data): array
     {
         // Lógica de negocio: hash del password antes de guardar
         if (isset($data['password'])) {
@@ -24,6 +24,14 @@ class RegisterService implements IRegisterService
         }
 
         // Crear usuario
-        return $this->registerRepository->createUser($data);
+        $user = $this->registerRepository->createUser($data);
+        
+        // Generar token con Sanctum (auto-login después del registro)
+        $token = $user->createToken('auth-token')->plainTextToken;
+
+        return [
+            'user' => $user,
+            'token' => $token,
+        ];
     }
 }
